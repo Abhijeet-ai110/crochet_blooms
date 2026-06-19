@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Concierge - Crochet & Blooms</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=8.0">
+    <style>
+        .contact-split-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+        @media(max-width: 800px) {
+            .contact-split-layout { grid-template-columns: 1fr; gap: 40px; padding: 40px 20px; }
+        }
+        .contact-details-panel h2 {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        .contact-details-panel p {
+            color: var(--brand-muted);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+        .info-meta-item {
+            margin-bottom: 30px;
+        }
+        .info-meta-item h4 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .info-meta-item p {
+            font-size: 1.05rem;
+            color: var(--brand-dark);
+            margin: 0;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Luxury Navbar -->
+    <header class="main-header">
+        <nav class="nav-container">
+            <a href="{{ url_for('home') }}" class="brand-logo">CROCHET & BLOOMS</a>
+            <div class="nav-menu">
+                <a href="{{ url_for('home') }}" class="continue-shopping-link">Collection</a>
+                <a href="{{ url_for('about') }}" class="continue-shopping-link">Our Story</a>
+                <a href="{{ url_for('contact') }}" class="continue-shopping-link" style="color: var(--brand-dark); font-weight:700;">Contact</a>
+                {% if 'username' in session %}
+                <a href="{{ url_for('view_cart') }}" class="premium-cart-btn">
+                    <span>Bag</span> <span class="cart-badge-count">{{ cart_count }}</span>
+                </a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contact Section Grid -->
+    <div class="contact-split-layout">
+        
+        <!-- Left Side: Studio Info -->
+        <div class="contact-details-panel">
+            <h2>Get In Touch</h2>
+            <p>Reach out to us whether you wish to discuss custom bulk commissions, explore bespoke corporate gifting solutions, or inquire about an existing order. Our client concierge studio will assist you shortly.</p>
+            
+            <div class="info-meta-item">
+                <h4>The Studio Address</h4>
+                <p>Luxury Retail Lane, Phase 6, DHA, Karachi, Pakistan</p>
+            </div>
+            
+            <div class="info-meta-item">
+                <h4>Client Concierge Email</h4>
+                <p>studio@crochetblooms.com</p>
+            </div>
+
+            <div class="info-meta-item">
+                <h4>WhatsApp Support</h4>
+                <p>+92 300 1234567</p>
+            </div>
+        </div>
+
+        <!-- Right Side: Contact Form -->
+        <div class="auth-minimal-container" style="max-width: 100%; box-shadow: none;">
+            <h2 style="text-align: left; font-size: 1.5rem; margin-bottom: 25px; font-weight: 500;">Send A Message</h2>
+            
+            {% if success_message %}
+                <div class="contact-success-banner">{{ success_message }}</div>
+            {% endif %}
+
+            <form method="POST">
+                <input type="text" name="name" class="auth-form-input" placeholder="Your Full Name" required>
+                <input type="email" name="email" class="auth-form-input" placeholder="Your Email Address" required>
+                <textarea name="message" class="auth-form-input" placeholder="How can our studio help you?" style="min-height: 140px; font-family: inherit; resize: none; padding-top: 14px;" required></textarea>
+                <button type="submit" class="btn-auth-submit">Submit Inquiry</button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- Premium Footer -->
+    <footer class="brand-footer">
+        <p class="footer-logo">CROCHET & BLOOMS</p>
+        <p class="footer-copy">© 2026 Crochet & Blooms Studio. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story - Crochet & Blooms</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=8.0">
+    <style>
+        .about-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .about-story-block {
+            margin-top: 40px;
+            text-align: left;
+        }
+        .about-story-block p {
+            font-size: 1.1rem;
+            color: var(--brand-muted);
+            line-height: 1.9;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+        .brand-signature {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            color: var(--accent-gold);
+            text-align: center;
+            margin-top: 50px;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Luxury Navbar -->
+    <header class="main-header">
+        <nav class="nav-container">
+            <a href="{{ url_for('home') }}" class="brand-logo">CROCHET & BLOOMS</a>
+            <div class="nav-menu">
+                <a href="{{ url_for('home') }}" class="continue-shopping-link">Collection</a>
+                <a href="{{ url_for('about') }}" class="continue-shopping-link" style="color: var(--brand-dark); font-weight:700;">Our Story</a>
+                <a href="{{ url_for('contact') }}" class="continue-shopping-link">Contact</a>
+                {% if 'username' in session %}
+                <a href="{{ url_for('view_cart') }}" class="premium-cart-btn">
+                    <span>Bag</span> <span class="cart-badge-count">{{ cart_count }}</span>
+                </a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <!-- About Content -->
+    <div class="about-container">
+        <div class="page-header-minimal">
+            <span class="hero-tagline" style="text-align: center; display: block;">THE STUDIO</span>
+            <h1>Our Philosophy</h1>
+            <div class="header-divider"></div>
+        </div>
+
+        <div class="about-story-block">
+            <p>Crochet & Blooms was born out of a simple, beautiful idea: to create something that lasts forever. While fresh flowers inevitably wither away within days, our premium handcrafted crochet bouquets stand timeless—just like your deepest emotions and cherished memories.</p>
+            
+            <p>Every single bouquet in our collection is far from a generic, machine-made product. Each stitch, leaf, and petal is meticulously woven by the hands of our skilled artisans, dedicating hours of passion and precision to every piece. We source only the finest premium yarn, ensuring each arrangement functions as a true art piece for your luxury spaces.</p>
+
+            <p>Whether you are searching for an unforgettable gift for a loved one or looking to elevate your own home with an elegant boutique aesthetic, a creation from Crochet & Blooms is a testament to permanent perfection and unparalleled craftsmanship.</p>
+        </div>
+
+        <div class="brand-signature">
+            - Woven With Precision, Gifted For Eternity.
+        </div>
+    </div>
+
+    <!-- Premium Footer -->
+    <footer class="brand-footer">
+        <p class="footer-logo">CROCHET & BLOOMS</p>
+        <p class="footer-copy">© 2026 Crochet & Blooms Studio. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

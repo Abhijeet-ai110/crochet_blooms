@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Bag - Crochet & Blooms</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=9.0">
+</head>
+<body>
+
+    <header class="main-header">
+        <nav class="nav-container">
+            <a href="{{ url_for('home') }}" class="brand-logo">CROCHET & BLOOMS</a>
+            <div class="nav-menu">
+                <a href="{{ url_for('home') }}" class="continue-shopping-link">← Continue Shopping</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="cart-wrapper">
+        <div class="page-header-minimal">
+            <h1>Shopping Bag</h1>
+            <div class="header-divider"></div>
+        </div>
+        
+        {% if cart_items %}
+        <div class="cart-split-layout">
+            
+            <!-- Left Side: List Stack -->
+            <div class="cart-items-stack">
+                {% for item in cart_items %}
+                <div class="luxury-cart-item">
+                    <div class="cart-item-left">
+                        <img src="{{ url_for('static', filename='images/' + item.img) }}" alt="{{ item.name }}">
+                        <div class="item-meta-block">
+                            <h3>{{ item.name }}</h3>
+                            <p>Rs. {{ item.price }}</p>
+                        </div>
+                    </div>
+                    <div class="cart-item-right">
+                        <a href="{{ url_for('remove_from_cart', index=loop.index0) }}" class="btn-item-remove">
+                            Remove
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Right Side: Clean Structured Pricing Invoice Box -->
+            <div class="checkout-summary-card">
+                <h2>Order Summary</h2>
+                <div class="summary-data-row">
+                    <span>Subtotal</span>
+                    <span>Rs. {{ total }}</span>
+                </div>
+                <div class="summary-data-row">
+                    <span>Estimated Shipping</span>
+                    <span>Rs. 200</span>
+                </div>
+                <div class="summary-line-break"></div>
+                <div class="summary-total-row">
+                    <span>Total</span>
+                    <span>Rs. {{ total + 200 }}</span>
+                </div>
+                <button class="btn-checkout-brand">Proceed to Checkout</button>
+            </div>
+            
+        </div>
+        
+        {% else %}
+        <div class="luxury-empty-state">
+            <h2>Your bag is currently empty</h2>
+            <p>Add items from our premium handcrafted collections to fill it.</p>
+            <a href="{{ url_for('home') }}" class="inline-buy-link">Shop Collection</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <footer class="brand-footer">
+        <p style="font-family: var(--font-serif); font-size: 1.2rem; letter-spacing: 3px; margin-bottom: 10px;">CROCHET & BLOOMS</p>
+        <p style="font-size: 0.8rem; color: var(--accent-pink);">© 2026 Crochet & Blooms Studio.</p>
+    </footer>
+
+</body>
+</html>
